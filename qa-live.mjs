@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core';
+const browser = await chromium.launch({ executablePath: process.env.HOME+'/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell', args:['--use-gl=swiftshader','--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({viewport:{width:1440,height:900}});
+const errors=[]; page.on('pageerror',e=>errors.push(String(e)));
+await page.goto('https://saketh-varma06.github.io/saketh-varma-deep-field/',{waitUntil:'domcontentloaded',timeout:60000});
+await page.waitForTimeout(4000);
+console.log(await page.evaluate(()=>({canvas:!!document.querySelector('.universe canvas'),h1:document.querySelector('h1')?.innerText.replace(/\n/g,' '),overflow:document.documentElement.scrollWidth-window.innerWidth,links:document.querySelectorAll('a[href]').length})),'errors',errors);
+await page.screenshot({path:'qa-shots/live-hero-1440.png'});
+await page.getByRole('button',{name:'Contact',exact:true}).first().click();
+await page.waitForTimeout(5000);
+console.log('contact hud', await page.evaluate(()=>document.querySelector('.hud-station')?.textContent+' | '+document.querySelector('.hud-vel')?.textContent));
+await page.screenshot({path:'qa-shots/live-contact-1440.png'});
+await browser.close();

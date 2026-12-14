@@ -70,7 +70,7 @@ main{position:relative;z-index:2}
 .panel.left{margin-right:auto}
 .panel.right{margin-left:auto}
 .panel.center{margin:0 auto}
-.panel.wide{width:min(700px,100%)}
+.panel.wide{width:min(780px,100%)}
 .panel h2{font-size:clamp(34px,4.6vw,58px);font-weight:900;letter-spacing:-.025em;line-height:1.02;margin:16px 0 22px}
 .panel p{line-height:1.68;color:var(--dim);font-size:16.5px}
 .panel p strong{color:var(--paper)}
@@ -97,12 +97,23 @@ blockquote em{color:var(--accent)}
 .contrib span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin-bottom:7px}
 .tech{font-family:var(--mono);font-size:13px;color:var(--dim);margin-bottom:28px}
 .project-links{display:flex;gap:12px;flex-wrap:wrap}
-.certs{list-style:none;max-height:52vh;overflow-y:auto;padding-right:6px}
-.certs a{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:17px 10px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s,padding-left .2s}
-.certs a:hover{background:rgba(77,216,255,.08);padding-left:18px}
-.cert-num{font-family:var(--mono);color:var(--accent);font-size:13px}
-.cert-name{font-weight:720;font-size:16.5px;line-height:1.3}
-.cert-open{font-family:var(--mono);font-size:12.5px;color:var(--cyan)}
+.skills-lede{margin:-6px 0 8px}
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-height:54vh;overflow-y:auto;padding:6px 8px 6px 2px;margin-top:18px;scrollbar-width:thin;scrollbar-color:rgba(77,216,255,.4) transparent}
+.cert-card{text-align:left;background:rgba(238,242,248,.04);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0;transition:transform .3s,border-color .3s,box-shadow .3s}
+.cert-card:hover{transform:translateY(-4px);border-color:rgba(77,216,255,.55);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.cert-thumb{display:block;overflow:hidden;background:#fff}
+.cert-thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;transition:transform .45s}
+.cert-card:hover .cert-thumb img{transform:scale(1.045)}
+.cert-meta{display:grid;gap:5px;padding:14px 16px 16px}
+.cert-name{font-weight:750;font-size:15px;line-height:1.35;color:var(--paper)}
+.cert-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.lightbox{position:fixed;inset:0;z-index:75;background:rgba(3,4,10,.88);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:clamp(14px,4vw,44px)}
+.lightbox-card{max-width:min(980px,100%);max-height:100%;display:flex;flex-direction:column;background:#0a0f1e;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.7);animation:fade .35s both}
+.lightbox-card img{display:block;width:100%;min-height:0;object-fit:contain;background:#fff}
+.lightbox-card figcaption{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 22px}
+.lightbox-card figcaption strong{display:block;font-size:17px}
+.lightbox-card figcaption span{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.lightbox-actions{display:flex;gap:10px;flex-wrap:wrap}
 .edu-row{display:grid;grid-template-columns:130px 1fr;gap:22px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .edu-row>span{font-family:var(--mono);font-size:13px;color:var(--dim)}
 .edu-row.current>span{color:var(--accent)}
@@ -161,7 +172,7 @@ blockquote em{color:var(--accent)}
   .hero-cta .btn{justify-content:center;padding:14px 10px;white-space:nowrap}
   .hero-cta .btn.solid{grid-column:1/-1}
   .edu-row{grid-template-columns:1fr;gap:5px}
-  .certs a{gap:10px;padding:15px 4px}
+  .cert-grid{grid-template-columns:1fr;max-height:50vh}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

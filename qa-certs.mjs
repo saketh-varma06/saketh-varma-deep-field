@@ -1,0 +1,36 @@
+import { chromium } from 'playwright-core';
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+const root = path.resolve('dist');
+const types = { '.html':'text/html','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg' };
+const server = http.createServer((req,res)=>{
+  let p = decodeURIComponent(req.url.split('?')[0]); if(p==='/') p='/index.html';
+  fs.readFile(path.join(root,p),(e,d)=>{ if(e){res.writeHead(404);res.end();} else {res.writeHead(200,{'Content-Type':types[path.extname(p)]||'application/octet-stream'});res.end(d);} });
+});
+await new Promise(r=>server.listen(0,r));
+const url = `http://127.0.0.1:${server.address().port}/`;
+const browser = await chromium.launch({ executablePath: process.env.HOME+'/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell', args:['--use-gl=swiftshader','--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({viewport:{width:1440,height:900}});
+await page.route('**/*',(r)=>{const u=r.request().url(); u.startsWith('http://127.0.0.1')?r.continue():r.abort();});
+const errors=[]; page.on('pageerror',e=>errors.push(String(e)));
+await page.goto(url,{waitUntil:'domcontentloaded'}); await page.waitForTimeout(2000);
+await page.getByRole('button',{name:'Skills',exact:true}).first().click();
+await page.waitForTimeout(3200);
+await page.screenshot({path:'qa-shots/v4-skills-1440.png'});
+await page.getByRole('button',{name:'Certificates',exact:true}).first().click();
+await page.waitForTimeout(3600);
+console.log('cert cards', await page.evaluate(()=>document.querySelectorAll('.cert-card').length),
+  'imgs loaded', await page.evaluate(()=>[...document.querySelectorAll('.cert-thumb img')].filter(i=>i.complete&&i.naturalWidth>0).length));
+await page.screenshot({path:'qa-shots/v4-certs-1440.png'});
+await page.locator('.cert-card').first().click();
+await page.waitForTimeout(900);
+console.log('lightbox', await page.evaluate(()=>!!document.querySelector('.lightbox-card')));
+await page.screenshot({path:'qa-shots/v4-lightbox-1440.png'});
+await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+console.log('lightbox closed', await page.evaluate(()=>!document.querySelector('.lightbox-card')),'errors',errors);
+const mp = await browser.newPage({viewport:{width:390,height:844}});
+await mp.route('**/*',(r)=>{const u=r.request().url(); u.startsWith('http://127.0.0.1')?r.continue():r.abort();});
+await mp.goto(url,{waitUntil:'domcontentloaded'}); await mp.waitForTimeout(1800);
+console.log('mobile overflow', await mp.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth));
+await browser.close(); server.close();

@@ -1,3 +1,12 @@
+import cert01 from './assets/certs/cert-01.jpg';
+import cert02 from './assets/certs/cert-02.jpg';
+import cert03 from './assets/certs/cert-03.jpg';
+import cert04 from './assets/certs/cert-04.jpg';
+import cert05 from './assets/certs/cert-05.jpg';
+import cert06 from './assets/certs/cert-06.jpg';
+import cert07 from './assets/certs/cert-07.jpg';
+import cert08 from './assets/certs/cert-08.jpg';
+
 export const LINKS = {
   github: 'https://github.com/saketh-varma06',
   linkedin: 'https://www.linkedin.com/in/saketh-varma-kandakatla-906a2b32b/',
@@ -61,14 +70,14 @@ export const PROJECTS = [
 ];
 
 export const CERTS = [
-  { name: 'CS250 : Python for Data Science', tag: 'Data Science', url: 'https://drive.google.com/file/d/1US3WbAYZNqS_B5Epg_JvmV-79FG16iZ1/view?usp=drivesdk' },
-  { name: 'Oracle Agentic AI Certified Foundations Associate', tag: 'Oracle', url: 'https://drive.google.com/file/d/1ajpSoTce5pf-5D78Hz2ecb9W1Nzu2Jf4/view?usp=drivesdk' },
-  { name: 'Google Certified – Intro to Git and GitHub', tag: 'Google', url: 'https://drive.google.com/file/d/1OLmdkXCIqYo-iPgcmGhMmmEreKIHsa1w/view?usp=drivesdk' },
-  { name: 'Adobe India Hackathon Participation', tag: 'Hackathon', url: 'https://drive.google.com/file/d/1B4O64wv1eYehqUWtuHD9YQgTs3wBIh66/view?usp=drivesdk' },
-  { name: 'Adobe Certified – Gen AI Content Creation', tag: 'Adobe', url: 'https://drive.google.com/file/d/1Kr6AVgzDN2pDRCthbMTJ_EJJ-GTOAySD/view?usp=drivesdk' },
-  { name: 'SRU AWS GenAI Internal Challenge 2025', tag: 'AWS · SRU', url: 'https://drive.google.com/file/d/1ycx2kr-0wnsUKIfeAolOlyD6SWp9pv2E/view?usp=drivesdk' },
-  { name: 'Smart India Hackathon 2025', tag: 'Hackathon', url: 'https://drive.google.com/file/d/1p1gEFzd6NPlF2QAQBBMDITlykb1ZdzF8/view?usp=drivesdk' },
-  { name: 'Infosys Springboard – Prompt Engineering', tag: 'Infosys', url: 'https://drive.google.com/file/d/1FHFRblEdVoGn_SwbG83jB56kRsgC84qL/view?usp=drivesdk' },
+  { name: 'CS250 : Python for Data Science', tag: 'Data Science', url: 'https://drive.google.com/file/d/1US3WbAYZNqS_B5Epg_JvmV-79FG16iZ1/view?usp=drivesdk' , img: cert01 },
+  { name: 'Oracle Agentic AI Certified Foundations Associate', tag: 'Oracle', url: 'https://drive.google.com/file/d/1ajpSoTce5pf-5D78Hz2ecb9W1Nzu2Jf4/view?usp=drivesdk' , img: cert02 },
+  { name: 'Google Certified – Intro to Git and GitHub', tag: 'Google', url: 'https://drive.google.com/file/d/1OLmdkXCIqYo-iPgcmGhMmmEreKIHsa1w/view?usp=drivesdk' , img: cert03 },
+  { name: 'Adobe India Hackathon Participation', tag: 'Hackathon', url: 'https://drive.google.com/file/d/1B4O64wv1eYehqUWtuHD9YQgTs3wBIh66/view?usp=drivesdk' , img: cert04 },
+  { name: 'Adobe Certified – Gen AI Content Creation', tag: 'Adobe', url: 'https://drive.google.com/file/d/1Kr6AVgzDN2pDRCthbMTJ_EJJ-GTOAySD/view?usp=drivesdk' , img: cert05 },
+  { name: 'SRU AWS GenAI Internal Challenge 2025', tag: 'AWS · SRU', url: 'https://drive.google.com/file/d/1ycx2kr-0wnsUKIfeAolOlyD6SWp9pv2E/view?usp=drivesdk' , img: cert06 },
+  { name: 'Smart India Hackathon 2025', tag: 'Hackathon', url: 'https://drive.google.com/file/d/1p1gEFzd6NPlF2QAQBBMDITlykb1ZdzF8/view?usp=drivesdk' , img: cert07 },
+  { name: 'Infosys Springboard – Prompt Engineering', tag: 'Infosys', url: 'https://drive.google.com/file/d/1FHFRblEdVoGn_SwbG83jB56kRsgC84qL/view?usp=drivesdk' , img: cert08 },
 ];
 
 export const EDUCATION = [

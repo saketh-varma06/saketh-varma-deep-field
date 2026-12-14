@@ -13,6 +13,7 @@ export default function App() {
   const [progress, setProgress] = useState(0);
   const [recruiter, setRecruiter] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [lightbox, setLightbox] = useState<typeof CERTS[number] | null>(null);
   const [webglFailed, setWebglFailed] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const rootRef = useRef<HTMLDivElement>(null);
@@ -48,7 +49,7 @@ export default function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.matches('input, textarea')) return;
-      if (e.key === 'Escape') { setRecruiter(false); setMenuOpen(false); }
+      if (e.key === 'Escape') { setRecruiter(false); setMenuOpen(false); setLightbox(null); }
       if (e.key.toLowerCase() === 'r') setRecruiter((v) => !v);
     };
     window.addEventListener('keydown', onKey);
@@ -147,7 +148,8 @@ export default function App() {
         <section id="skills" className="station">
           <article className="panel left" data-reveal>
             <p className="panel-kicker">02 · The Giant — Skills</p>
-            <h2>Ten tools<br />in orbit</h2>
+            <h2>Technical<br />Skills</h2>
+            <p className="lede skills-lede">Languages, frameworks and tools I build real, working projects with.</p>
             {SKILL_GROUPS.map((g) => (
               <div key={g.title} className="skill-group">
                 <h3>{g.title}<span>{g.note}</span></h3>
@@ -182,18 +184,19 @@ export default function App() {
         <section id="certifications" className="station">
           <article className="panel right wide" data-reveal>
             <p className="panel-kicker">06 · The Belt — Certifications</p>
-            <h2>Eight credentials<br />recovered</h2>
-            <ol className="certs">
-              {CERTS.map((c, i) => (
-                <li key={c.url}>
-                  <a href={c.url} target="_blank" rel="noreferrer">
-                    <span className="cert-num">{String(i + 1).padStart(2, '0')}</span>
+            <h2>Certifications &amp;<br />Accomplishments</h2>
+            <p className="lede skills-lede">Real certificates, not just names — tap any preview to see it up close.</p>
+            <div className="cert-grid">
+              {CERTS.map((c) => (
+                <button key={c.url} className="cert-card" onClick={() => setLightbox(c)} aria-label={`Preview certificate: ${c.name}`}>
+                  <span className="cert-thumb"><img src={c.img} alt={`${c.name} certificate preview`} loading="lazy" /></span>
+                  <span className="cert-meta">
                     <span className="cert-name">{c.name}</span>
-                    <span className="cert-open">View ↗</span>
-                  </a>
-                </li>
+                    <span className="cert-tag">{c.tag}</span>
+                  </span>
+                </button>
               ))}
-            </ol>
+            </div>
           </article>
         </section>
 
@@ -247,6 +250,22 @@ export default function App() {
           </article>
         </section>
       </main>
+
+
+      {lightbox && (
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label={lightbox.name} onClick={() => setLightbox(null)}>
+          <figure className="lightbox-card" onClick={(e) => e.stopPropagation()}>
+            <img src={lightbox.img} alt={`${lightbox.name} certificate`} />
+            <figcaption>
+              <div><strong>{lightbox.name}</strong><span>{lightbox.tag}</span></div>
+              <div className="lightbox-actions">
+                <a className="btn solid small" href={lightbox.url} target="_blank" rel="noreferrer">Open original ↗</a>
+                <button className="btn ghost small" onClick={() => setLightbox(null)}>Close ✕</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      )}
 
       {recruiter && (
         <div className="recruiter" role="dialog" aria-modal="true" aria-label="Recruiter view">
